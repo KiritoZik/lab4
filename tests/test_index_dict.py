@@ -56,7 +56,7 @@ def test_index_dict_iter():
     book2 = Book("Книга 2", "Автор 2", 2001, "Жанр", "978-2")
     index.add(book1)
     index.add(book2)
-    
+
     books = list(index)
     assert len(books) == 2
     assert book1 in books
@@ -76,7 +76,7 @@ def test_index_dict_getitem_by_author():
     book2 = Book("Книга 2", "Автор", 2001, "Жанр", "978-2")
     index.add(book1)
     index.add(book2)
-    
+
     author_books = index["Автор"]
     assert isinstance(author_books, set)
     assert len(author_books) == 2
@@ -90,7 +90,7 @@ def test_index_dict_getitem_by_year():
     book2 = Book("Книга 2", "Автор 2", 2000, "Жанр", "978-2")
     index.add(book1)
     index.add(book2)
-    
+
     year_books = index[2000]
     assert isinstance(year_books, set)
     assert len(year_books) == 2
@@ -137,13 +137,13 @@ def test_index_dict_get_by_author():
     book2 = Book("Книга 2", "Автор", 2001, "Жанр", "978-2")
     index.add(book1)
     index.add(book2)
-    
+
     result = index.get_by_author("Автор")
     assert isinstance(result, set)
     assert len(result) == 2
     assert book1 in result
     assert book2 in result
-    
+
     empty_result = index.get_by_author("Несуществующий")
     assert len(empty_result) == 0
 
@@ -154,13 +154,13 @@ def test_index_dict_get_by_year():
     book2 = Book("Книга 2", "Автор 2", 2000, "Жанр", "978-2")
     index.add(book1)
     index.add(book2)
-    
+
     result = index.get_by_year(2000)
     assert isinstance(result, set)
     assert len(result) == 2
     assert book1 in result
     assert book2 in result
-    
+
     empty_result = index.get_by_year(9999)
     assert len(empty_result) == 0
 
@@ -170,7 +170,7 @@ def test_index_dict_remove_cleans_empty_sets():
     book = Book("Книга", "Автор", 2000, "Жанр", "978-1")
     index.add(book)
     index.remove(book.isbn)
-    
+
     assert book.author not in index._author_index
     assert book.year not in index._year_index
 
@@ -179,4 +179,3 @@ def test_index_dict_remove_wrong_type():
     index = IndexDict()
     with pytest.raises(TypeError):
         index.remove(123)
-

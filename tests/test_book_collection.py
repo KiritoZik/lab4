@@ -60,7 +60,7 @@ def test_book_collection_iter():
     book2 = Book("Книга 2", "Автор 2", 2001, "Жанр", "978-2")
     collection.add(book1)
     collection.add(book2)
-    
+
     books = list(collection)
     assert len(books) == 2
     assert book1 in books
@@ -82,7 +82,7 @@ def test_book_collection_getitem_slice():
     collection.add(book1)
     collection.add(book2)
     collection.add(book3)
-    
+
     slice_result = collection[1:3]
     assert isinstance(slice_result, BookCollection)
     assert len(slice_result) == 2

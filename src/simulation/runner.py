@@ -1,6 +1,7 @@
 import logging
 import random
 import time
+
 from src.library.library import Library
 from src.models.book import Book
 from src.simulation.constants import AUTHORS, GENRES, TITLES, YEARS
@@ -37,7 +38,7 @@ def run_simulation(steps: int = 20, seed: int = -1) -> None:
         print(f"ШАГ {step}", end=" ")
         logger.info(f"Начало шага {step}")
         time.sleep(2)
-        
+
         event = random.choice(events)
         try:
             event(library)
@@ -49,7 +50,7 @@ def run_simulation(steps: int = 20, seed: int = -1) -> None:
     print(f"\n{'='*100}")
     print(f"ИТОГОВЫЙ РЕЗУЛЬТАТ: Всего книг в библиотеке - {len(library.books)}")
     if len(library.books) > 0:
-        print(f"\nСписок всех книг:")
+        print("\nСписок всех книг:")
         print(library.books)
     logger.info(f"Симуляция завершена. Итого книг: {len(library.books)}")
 
@@ -62,14 +63,14 @@ def create_initial_books(library: Library, count: int = 10) -> None:
     :return: None
     """
     used_isbns = set()
-    
+
     for i in range(count):
         while True:
             isbn = f"978-5-17-{random.randint(100000, 999999)}-{random.randint(0, 9)}"
             if isbn not in used_isbns:
                 used_isbns.add(isbn)
                 break
-        
+
         title = random.choice(TITLES)
         author = random.choice(AUTHORS)
         year = random.choice(YEARS)
@@ -94,7 +95,7 @@ def event_add_random_book(library: Library) -> None:
 
     book = Book(title, author, year, genre, isbn)
     library.add_book(book)
-    print(f"ДОБАВЛЕНИЕ КНИГИ: Добавлена новая книга в библиотеку")
+    print("ДОБАВЛЕНИЕ КНИГИ: Добавлена новая книга в библиотеку")
     print(f"   {book}")
     print(f"   Всего книг в библиотеке: {len(library.books)}")
     logger.info(f"Добавлена книга: {book.title}, ISBN: {book.isbn}, всего книг: {len(library.books)}")
@@ -107,13 +108,13 @@ def event_remove_random_book(library: Library) -> None:
     :return: None
     """
     if len(library.books) == 0:
-        print(f"УДАЛЕНИЕ КНИГИ: Библиотека пуста, удалять нечего")
+        print("УДАЛЕНИЕ КНИГИ: Библиотека пуста, удалять нечего")
         logger.warning("Попытка удаления из пустой библиотеки")
         return
 
     book_to_remove = random.choice(list(library.books))
     library.remove_book_by_isbn(book_to_remove.isbn)
-    print(f"УДАЛЕНИЕ КНИГИ: Книга удалена из библиотеки")
+    print("УДАЛЕНИЕ КНИГИ: Книга удалена из библиотеки")
     print(f"   Удалена книга: '{book_to_remove.title}' (ISBN: {book_to_remove.isbn})")
     print(f"   Осталось книг в библиотеке: {len(library.books)}")
     logger.info(f"Удалена книга: {book_to_remove.title}, ISBN: {book_to_remove.isbn}, осталось книг: {len(library.books)}")
@@ -126,7 +127,7 @@ def event_update_tittle_book(library: Library) -> None:
     :return: None
     """
     if len(library.books) == 0:
-        print(f"ОБНОВЛЕНИЕ КНИГИ: Библиотека пуста, обновлять нечего")
+        print("ОБНОВЛЕНИЕ КНИГИ: Библиотека пуста, обновлять нечего")
         logger.warning("Попытка обновления в пустой библиотеке")
         return
 
@@ -137,7 +138,7 @@ def event_update_tittle_book(library: Library) -> None:
     library.remove_book_by_isbn(book_to_update.isbn)
     updated_book = Book(new_title, book_to_update.author, book_to_update.year, book_to_update.genre, book_to_update.isbn)
     library.add_book(updated_book)
-    print(f"ОБНОВЛЕНИЕ КНИГИ: Название книги изменено")
+    print("ОБНОВЛЕНИЕ КНИГИ: Название книги изменено")
     print(f"   Старое название: '{old_title}'")
     print(f"   Новое название: '{new_title}'")
     print(f"   Всего книг в библиотеке: {len(library.books)}")
@@ -157,12 +158,13 @@ def event_search(library: Library) -> None:
         result = library.find_by_author(author)
         if len(result) == 0:
             print(f"ПОИСК: Поиск книг по автору '{author}'")
-            print(f"   Книги не найдены")
+            print("   Книги не найдены")
             logger.info(f"Поиск по автору '{author}': книги не найдены")
         else:
             print(f"ПОИСК: Поиск книг по автору '{author}'")
             print(f"   Найдено книг: {len(result)}")
-            print(f"   Найденные книги:")
+            print("   Найденные книги:")
+
             for book in result:
                 print(f"   • {book}")
             logger.info(f"Поиск по автору '{author}': найдено {len(result)} книг")
@@ -171,12 +173,12 @@ def event_search(library: Library) -> None:
         result = library.find_by_genre(genre)
         if len(result) == 0:
             print(f"ПОИСК: Поиск книг по жанру '{genre}'")
-            print(f"   Книги не найдены")
+            print("   Книги не найдены")
             logger.info(f"Поиск по жанру '{genre}': книги не найдены")
         else:
             print(f"ПОИСК: Поиск книг по жанру '{genre}'")
             print(f"   Найдено книг: {len(result)}")
-            print(f"   Найденные книги:")
+            print("   Найденные книги:")
             for book in result:
                 print(f"   • {book}")
             logger.info(f"Поиск по жанру '{genre}': найдено {len(result)} книг")
@@ -185,12 +187,12 @@ def event_search(library: Library) -> None:
         result = library.find_by_year(year)
         if len(result) == 0:
             print(f"ПОИСК: Поиск книг по году издания {year}")
-            print(f"   Книги не найдены")
+            print("   Книги не найдены")
             logger.info(f"Поиск по году {year}: книги не найдены")
         else:
             print(f"ПОИСК: Поиск книг по году издания {year}")
             print(f"   Найдено книг: {len(result)}")
-            print(f"   Найденные книги:")
+            print("   Найденные книги:")
             for book in result:
                 print(f"   • {book}")
             logger.info(f"Поиск по году {year}: найдено {len(result)} книг")
@@ -204,12 +206,12 @@ def event_search(library: Library) -> None:
             author = random.choice(AUTHORS)
             title = random.choice(TITLES)
             year = random.choice(YEARS)
-        
+
         try:
-            result = library.get_book(author=author, title=title, year=year)
+            found_book: Book = library.get_book(author=author, title=title, year=year)
             print(f"ПОИСК: Поиск по комбинации критериев (автор='{author}', название='{title}', год={year})")
-            print(f"   Книга найдена:")
-            print(f"   • {result}")
+            print("   Книга найдена:")
+            print(f"   • {found_book}")
             logger.info(f"Поиск по комбинации (автор='{author}', название='{title}', год={year}): книга найдена")
         except ValueError as e:
             print(f"ПОИСК: Поиск по комбинации критериев (автор='{author}', название='{title}', год={year})")
@@ -224,28 +226,28 @@ def event_get_book(library: Library) -> None:
     :return: None
     """
     if len(library.books) == 0:
-        print(f"ПОЛУЧЕНИЕ КНИГИ: Библиотека пуста, получить книгу невозможно")
+        print("ПОЛУЧЕНИЕ КНИГИ: Библиотека пуста, получить книгу невозможно")
         logger.warning("Попытка получения книги из пустой библиотеки")
         return
 
     if random.random() < 0.5:
         book = random.choice(list(library.books))
-        result = library.get_book(isbn=book.isbn)
+        found_book: Book = library.get_book(isbn=book.isbn)
         print(f"ПОЛУЧЕНИЕ КНИГИ: Поиск по ISBN '{book.isbn}'")
-        print(f"   Книга найдена:")
-        print(f"   {result}")
-        logger.info(f"Получена книга по ISBN '{book.isbn}': {result.title}")
+        print("   Книга найдена:")
+        print(f"   {found_book}")
+        logger.info(f"Получена книга по ISBN '{book.isbn}': {found_book.title}")
     else:
         fake_isbn = f"978-5-17-{random.randint(100000, 999999)}-{random.randint(0, 9)}"
         try:
-            result = library.get_book(isbn=fake_isbn)
+            retrieved_book: Book = library.get_book(isbn=fake_isbn)
             print(f"ПОЛУЧЕНИЕ КНИГИ: Поиск по ISBN '{fake_isbn}'")
-            print(f"   Книга найдена:")
-            print(f"   {result}")
-            logger.info(f"Получена книга по ISBN '{fake_isbn}': {result.title}")
+            print("   Книга найдена:")
+            print(f"   {retrieved_book}")
+            logger.info(f"Получена книга по ISBN '{fake_isbn}': {retrieved_book.title}")
         except (KeyError, ValueError):
             print(f"ПОЛУЧЕНИЕ КНИГИ: Поиск по ISBN '{fake_isbn}'")
-            print(f"   Книга с таким ISBN не найдена в библиотеке")
+            print("   Книга с таким ISBN не найдена в библиотеке")
             logger.warning(f"Книга с ISBN '{fake_isbn}' не найдена")
 
 
@@ -257,7 +259,7 @@ def event_update_index(library: Library) -> None:
     """
     library.update_index()
     isbn_count = len(library.indexes)
-    print(f"ОБНОВЛЕНИЕ ИНДЕКСОВ: Индексы библиотеки обновлены")
+    print("ОБНОВЛЕНИЕ ИНДЕКСОВ: Индексы библиотеки обновлены")
     print(f"   Всего книг: {len(library.books)}")
     print(f"   Всего индексов: {isbn_count}")
     logger.info(f"Обновлены индексы: книг={len(library.books)}, индексов={isbn_count}")

@@ -25,7 +25,7 @@ def test_library_add_duplicate_isbn():
     book1 = Book("Книга 1", "Автор", 2000, "Жанр", "978-1")
     book2 = Book("Книга 2", "Автор", 2001, "Жанр", "978-1")
     library.add_book(book1)
-    
+
     with pytest.raises(ValueError, match="уже существует"):
         library.add_book(book2)
 
@@ -62,7 +62,7 @@ def test_library_find_by_author():
     library.add_book(book1)
     library.add_book(book2)
     library.add_book(book3)
-    
+
     result = library.find_by_author("Автор")
     assert len(result) == 2
     assert book1 in result
@@ -78,7 +78,7 @@ def test_library_find_by_year():
     library.add_book(book1)
     library.add_book(book2)
     library.add_book(book3)
-    
+
     result = library.find_by_year(2000)
     assert len(result) == 2
     assert book1 in result
@@ -94,7 +94,7 @@ def test_library_find_by_genre():
     library.add_book(book1)
     library.add_book(book2)
     library.add_book(book3)
-    
+
     result = library.find_by_genre("Роман")
     assert len(result) == 2
     assert book1 in result
@@ -127,7 +127,8 @@ def test_library_get_book_invalid_args():
 def test_library_get_book_not_found():
     library = Library()
     with pytest.raises(ValueError, match="не найдена"):
-        library.get_book(author="Несуществующий", title="Книга", year=2000)
+        library.get_book(author="Несуществующий", title="Книга"
+                                                        "", year=2000)
 
 
 def test_library_magic_call():
@@ -152,13 +153,13 @@ def test_library_update_index():
     book2 = Book("Книга 2", "Автор", 2001, "Жанр", "978-2")
     library.add_book(book1)
     library.add_book(book2)
-    
+
     library.indexes._isbn_index.clear()
     library.indexes._author_index.clear()
     library.indexes._year_index.clear()
-    
+
     library.update_index()
-    
+
     assert len(library.indexes) == 2
     assert book1.isbn in library.indexes._isbn_index
     assert book2.isbn in library.indexes._isbn_index

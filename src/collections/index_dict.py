@@ -1,5 +1,6 @@
 from collections import defaultdict
 from typing import Iterator
+
 from src.models.base_collections import BaseCollection
 from src.models.book import Book
 

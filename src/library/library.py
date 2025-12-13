@@ -1,3 +1,5 @@
+from typing import cast
+
 from src.collections.book_collection import BookCollection
 from src.collections.index_dict import IndexDict
 from src.models.book import Book
@@ -26,7 +28,7 @@ class Library:
         """
         if book.isbn in self.indexes:
             raise ValueError(f"Книга с ISBN '{book.isbn}' уже существует в библиотеке")
-        
+
         self.books.add(book)
         self.indexes.add(book)
 
@@ -90,10 +92,10 @@ class Library:
         :return: найденная книга
         :raises KeyError: если книга с таким ISBN не найдена
         """
-        return self.indexes[isbn]
+        # ISBN lookup always returns Book, not set[Book]
+        return cast(Book, self.indexes[isbn])
 
-
-    def get_book(self, isbn: str | None = None, author: str | None = None, 
+    def get_book(self, isbn: str | None = None, author: str | None = None,
                  title: str | None = None, year: int | None = None) -> Book:
         """
         Получает книгу по ISBN или по комбинации автор, название, год
@@ -109,15 +111,15 @@ class Library:
         if author and title and year:
             matches = []
             author_books = self.indexes.get_by_author(author)
-            
+
             for book in author_books:
                 if book.title == title and book.year == year:
                     matches.append(book)
-            
+
             if len(matches) == 0:
                 raise ValueError(f"Книга с author='{author}', title='{title}', year={year} не найдена")
             return matches[0]
-        
+
         raise ValueError("Неверная комбинация аргументов: необходимо указать либо isbn, либо (author, title, year)")
 
     def __call__(self, isbn: str) -> Book:

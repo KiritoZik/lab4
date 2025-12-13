@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from typing import Iterator
 
 from src.models.base_collections import BaseCollection
@@ -28,7 +30,7 @@ class BookCollection(BaseCollection):
                 if book.isbn == book_or_isbn:
                     return self._books.pop(i)
             return None
-        raise TypeError(f"Не book и не str")
+        raise TypeError("Не book и не str")
 
     def __len__(self) -> int:
         return len(self._books)

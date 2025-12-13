@@ -1,11 +1,10 @@
-import logging
 import logging.config
-import typer
-from typing_extensions import Annotated
-from typer import Option, Typer
-from src.simulation.runner import run_simulation
-from src.common.config import LOGGING_CONFIG
 
+from typer import Option, Typer
+from typing_extensions import Annotated
+
+from src.common.config import LOGGING_CONFIG
+from src.simulation.runner import run_simulation
 
 app = Typer()
 
