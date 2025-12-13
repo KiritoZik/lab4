@@ -1,6 +1,5 @@
 from collections import defaultdict
 from typing import Iterator
-
 from src.models.base_collections import BaseCollection
 from src.models.book import Book
 
@@ -31,11 +30,11 @@ class IndexDict(BaseCollection):
         elif isinstance(book_or_isbn, str):
             isbn = book_or_isbn
         else:
-            raise TypeError(f"Не book и не str")
+            raise TypeError("Не book и не str")
 
         book = self._isbn_index[isbn]
         del self._isbn_index[isbn]
-        
+
         self._author_index[book.author].discard(book)
         if not self._author_index[book.author]:
             del self._author_index[book.author]
