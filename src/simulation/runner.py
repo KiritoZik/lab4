@@ -112,7 +112,7 @@ def event_remove_random_book(library: Library) -> None:
         logger.warning("Попытка удаления из пустой библиотеки")
         return
 
-    book_to_remove = random.choice(list(library.books))
+    book_to_remove = random.choice(library.books.books_listen)
     library.remove_book_by_isbn(book_to_remove.isbn)
     print("УДАЛЕНИЕ КНИГИ: Книга удалена из библиотеки")
     print(f"   Удалена книга: '{book_to_remove.title}' (ISBN: {book_to_remove.isbn})")
@@ -131,7 +131,7 @@ def event_update_tittle_book(library: Library) -> None:
         logger.warning("Попытка обновления в пустой библиотеке")
         return
 
-    book_to_update = random.choice(list(library.books))
+    book_to_update = random.choice(library.books.books_listen)
     old_title = book_to_update.title
     new_title = random.choice(TITLES)
 
@@ -198,7 +198,7 @@ def event_search(library: Library) -> None:
             logger.info(f"Поиск по году {year}: найдено {len(result)} книг")
     else:
         if len(library.books) > 0 and random.random() < 0.5:
-            book_to_search = random.choice(list(library.books))
+            book_to_search = random.choice(library.books.books_listen)
             author = book_to_search.author
             title = book_to_search.title
             year = book_to_search.year
@@ -231,7 +231,7 @@ def event_get_book(library: Library) -> None:
         return
 
     if random.random() < 0.5:
-        book = random.choice(list(library.books))
+        book = random.choice(library.books.books_listen)
         found_book: Book = library.get_book(isbn=book.isbn)
         print(f"ПОЛУЧЕНИЕ КНИГИ: Поиск по ISBN '{book.isbn}'")
         print("   Книга найдена:")

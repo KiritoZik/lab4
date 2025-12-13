@@ -1,6 +1,4 @@
-from __future__ import annotations
-
-from typing import Iterator
+from typing import Generator
 
 from src.models.base_collections import BaseCollection
 from src.models.book import Book
@@ -12,6 +10,10 @@ class BookCollection(BaseCollection):
     """
     def __init__(self) -> None:
         self._books: list[Book] = []
+
+    @property
+    def books_listen(self) -> list[Book]:
+        return self._books
 
     def add(self, book: Book) -> None:
         if not isinstance(book, Book):
@@ -35,11 +37,11 @@ class BookCollection(BaseCollection):
     def __len__(self) -> int:
         return len(self._books)
 
-    def __iter__(self) -> Iterator[Book]:
+    def __iter__(self) -> Generator[Book]:
         for book in self._books:
             yield book
 
-    def __getitem__(self, key: int | slice) -> Book | BookCollection:
+    def __getitem__(self, key: int | slice) -> 'Book | BookCollection':
         if isinstance(key, slice):
             new_collection = BookCollection()
             new_collection._books = self._books[key].copy()

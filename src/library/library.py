@@ -1,5 +1,3 @@
-from typing import cast
-
 from src.collections.book_collection import BookCollection
 from src.collections.index_dict import IndexDict
 from src.models.book import Book
@@ -92,8 +90,8 @@ class Library:
         :return: найденная книга
         :raises KeyError: если книга с таким ISBN не найдена
         """
-        # ISBN lookup always returns Book, not set[Book]
-        return cast(Book, self.indexes[isbn])
+        return self.indexes.get_by_isbn(isbn)
+
 
     def get_book(self, isbn: str | None = None, author: str | None = None,
                  title: str | None = None, year: int | None = None) -> Book:

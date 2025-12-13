@@ -99,3 +99,12 @@ class IndexDict(BaseCollection):
         :return: множество книг года, пустое множество если год не найден
         """
         return self._year_index.get(year, set())
+
+    def get_by_isbn(self, isbn: str) -> Book:
+        """
+        Возвращает книгу по ISBN
+        :param isbn: ISBN книги для поиска
+        :return: найденная книга
+        :raises KeyError: если книга с таким ISBN не найдена
+        """
+        return self._isbn_index[isbn]
