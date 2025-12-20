@@ -6,7 +6,7 @@ from src.simulation.runner import (
     create_initial_books,
     event_add_random_book,
     event_remove_random_book,
-    event_update_tittle_book,
+    event_update_title_book,
     event_search,
     event_get_book,
     event_update_index
@@ -49,17 +49,17 @@ def test_event_remove_random_book():
     assert len(library.books) == initial_count - 1
 
 
-def test_event_update_tittle_book_empty():
+def test_event_update_title_book_empty():
     library = Library()
-    event_update_tittle_book(library)
+    event_update_title_book(library)
     assert len(library.books) == 0
 
 
-def test_event_update_tittle_book():
+def test_event_update_title_book():
     library = Library()
     book = Book("Война и мир", "Лев Толстой", 1869, "Роман", "978-5-17-001234-5")
     library.add_book(book)
-    event_update_tittle_book(library)
+    event_update_title_book(library)
     assert len(library.books) == 1
 
 

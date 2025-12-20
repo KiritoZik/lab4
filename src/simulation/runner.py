@@ -28,7 +28,7 @@ def run_simulation(steps: int = 20, seed: int = -1) -> None:
 
     events = [event_add_random_book,
               event_remove_random_book,
-              event_update_tittle_book,
+              event_update_title_book,
               event_search,
               event_get_book,
               event_update_index]
@@ -120,7 +120,7 @@ def event_remove_random_book(library: Library) -> None:
     logger.info(f"Удалена книга: {book_to_remove.title}, ISBN: {book_to_remove.isbn}, осталось книг: {len(library.books)}")
 
 
-def event_update_tittle_book(library: Library) -> None:
+def event_update_title_book(library: Library) -> None:
     """
     Событие обновления названия случайной книги в библиотеке
     :param library: объект библиотеки
