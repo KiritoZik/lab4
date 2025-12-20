@@ -153,70 +153,72 @@ def event_search(library: Library) -> None:
     """
     search_type = random.choice(["author", "genre", "year", "combined"])
 
-    if search_type == "author":
-        author = random.choice(AUTHORS)
-        result = library.find_by_author(author)
-        if len(result) == 0:
-            print(f"ПОИСК: Поиск книг по автору '{author}'")
-            print("   Книги не найдены")
-            logger.info(f"Поиск по автору '{author}': книги не найдены")
-        else:
-            print(f"ПОИСК: Поиск книг по автору '{author}'")
-            print(f"   Найдено книг: {len(result)}")
-            print("   Найденные книги:")
-
-            for book in result:
-                print(f"   • {book}")
-            logger.info(f"Поиск по автору '{author}': найдено {len(result)} книг")
-    elif search_type == "genre":
-        genre = random.choice(GENRES)
-        result = library.find_by_genre(genre)
-        if len(result) == 0:
-            print(f"ПОИСК: Поиск книг по жанру '{genre}'")
-            print("   Книги не найдены")
-            logger.info(f"Поиск по жанру '{genre}': книги не найдены")
-        else:
-            print(f"ПОИСК: Поиск книг по жанру '{genre}'")
-            print(f"   Найдено книг: {len(result)}")
-            print("   Найденные книги:")
-            for book in result:
-                print(f"   • {book}")
-            logger.info(f"Поиск по жанру '{genre}': найдено {len(result)} книг")
-    elif search_type == "year":
-        year = random.choice(YEARS)
-        result = library.find_by_year(year)
-        if len(result) == 0:
-            print(f"ПОИСК: Поиск книг по году издания {year}")
-            print("   Книги не найдены")
-            logger.info(f"Поиск по году {year}: книги не найдены")
-        else:
-            print(f"ПОИСК: Поиск книг по году издания {year}")
-            print(f"   Найдено книг: {len(result)}")
-            print("   Найденные книги:")
-            for book in result:
-                print(f"   • {book}")
-            logger.info(f"Поиск по году {year}: найдено {len(result)} книг")
-    else:
-        if len(library.books) > 0 and random.random() < 0.5:
-            book_to_search = random.choice(library.books.books_listen)
-            author = book_to_search.author
-            title = book_to_search.title
-            year = book_to_search.year
-        else:
+    match search_type:
+        case "author":
             author = random.choice(AUTHORS)
-            title = random.choice(TITLES)
-            year = random.choice(YEARS)
+            result = library.find_by_author(author)
+            if len(result) == 0:
+                print(f"ПОИСК: Поиск книг по автору '{author}'")
+                print("   Книги не найдены")
+                logger.info(f"Поиск по автору '{author}': книги не найдены")
+            else:
+                print(f"ПОИСК: Поиск книг по автору '{author}'")
+                print(f"   Найдено книг: {len(result)}")
+                print("   Найденные книги:")
 
-        try:
-            found_book: Book = library.get_book(author=author, title=title, year=year)
-            print(f"ПОИСК: Поиск по комбинации критериев (автор='{author}', название='{title}', год={year})")
-            print("   Книга найдена:")
-            print(f"   • {found_book}")
-            logger.info(f"Поиск по комбинации (автор='{author}', название='{title}', год={year}): книга найдена")
-        except ValueError as e:
-            print(f"ПОИСК: Поиск по комбинации критериев (автор='{author}', название='{title}', год={year})")
-            print(f"   Книга не найдена: {e}")
-            logger.warning(f"Поиск по комбинации (автор='{author}', название='{title}', год={year}): книга не найдена")
+                for book in result:
+                    print(f"   • {book}")
+                logger.info(f"Поиск по автору '{author}': найдено {len(result)} книг")
+        case "genre":
+            genre = random.choice(GENRES)
+            result = library.find_by_genre(genre)
+            if len(result) == 0:
+                print(f"ПОИСК: Поиск книг по жанру '{genre}'")
+                print("   Книги не найдены")
+                logger.info(f"Поиск по жанру '{genre}': книги не найдены")
+            else:
+                print(f"ПОИСК: Поиск книг по жанру '{genre}'")
+                print(f"   Найдено книг: {len(result)}")
+                print("   Найденные книги:")
+                for book in result:
+                    print(f"   • {book}")
+                logger.info(f"Поиск по жанру '{genre}': найдено {len(result)} книг")
+        case "year":
+            year = random.choice(YEARS)
+            result = library.find_by_year(year)
+            if len(result) == 0:
+                print(f"ПОИСК: Поиск книг по году издания {year}")
+                print("   Книги не найдены")
+                logger.info(f"Поиск по году {year}: книги не найдены")
+            else:
+                print(f"ПОИСК: Поиск книг по году издания {year}")
+                print(f"   Найдено книг: {len(result)}")
+                print("   Найденные книги:")
+                for book in result:
+                    print(f"   • {book}")
+                logger.info(f"Поиск по году {year}: найдено {len(result)} книг")
+        case "combined":
+            if len(library.books) > 0 and random.random() < 0.5:
+                book_to_search = random.choice(library.books.books_listen)
+                author = book_to_search.author
+                title = book_to_search.title
+                year = book_to_search.year
+            else:
+                author = random.choice(AUTHORS)
+                title = random.choice(TITLES)
+                year = random.choice(YEARS)
+
+            try:
+                found_book: Book = library.get_book(author=author, title=title, year=year)
+                print(f"ПОИСК: Поиск по комбинации критериев (автор='{author}', название='{title}', год={year})")
+                print("   Книга найдена:")
+                print(f"   • {found_book}")
+                logger.info(f"Поиск по комбинации (автор='{author}', название='{title}', год={year}): книга найдена")
+            except ValueError as e:
+                print(f"ПОИСК: Поиск по комбинации критериев (автор='{author}', название='{title}', год={year})")
+                print(f"   Книга не найдена: {e}")
+                logger.warning(
+                    f"Поиск по комбинации (автор='{author}', название='{title}', год={year}): книга не найдена")
 
 
 def event_get_book(library: Library) -> None:
