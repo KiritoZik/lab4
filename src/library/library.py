@@ -111,6 +111,7 @@ class Library:
             author_books = self.indexes.get_by_author(author)
 
             for book in author_books:
+                # ОШИБКА 3
                 if book.title == title and book.year == year:
                     matches.append(book)
 

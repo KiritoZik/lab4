@@ -33,6 +33,7 @@ def run_simulation(steps: int = 20, seed: int = -1) -> None:
               event_get_book,
               event_update_index]
 
+    # ОШИБКА 1
     for step in range(1, steps + 1):
         print("-" * 100)
         print(f"ШАГ {step}", end=" ")
@@ -49,6 +50,7 @@ def run_simulation(steps: int = 20, seed: int = -1) -> None:
 
     print(f"\n{'='*100}")
     print(f"ИТОГОВЫЙ РЕЗУЛЬТАТ: Всего книг в библиотеке - {len(library.books)}")
+    # ОШИБКА 4
     if len(library.books) > 0:
         print("\nСписок всех книг:")
         print(library.books)
@@ -76,6 +78,7 @@ def create_initial_books(library: Library, count: int = 10) -> None:
         year = random.choice(YEARS)
         genre = random.choice(GENRES)
 
+        # ОШИБКА 2
         book = Book(title, author, year, genre, isbn)
         library.add_book(book)
 
@@ -153,21 +156,22 @@ def event_search(library: Library) -> None:
     """
     search_type = random.choice(["author", "genre", "year", "combined"])
 
+    # ОШИБКА 5
     if search_type == "author":
         author = random.choice(AUTHORS)
         result = library.find_by_author(author)
         if len(result) == 0:
-            print(f"ПОИСК: Поиск книг по автору '{author}'")
+            print(f"ПОИСК: Поиск книг по {search_type} '{author}'")
             print("   Книги не найдены")
-            logger.info(f"Поиск по автору '{author}': книги не найдены")
+            logger.info(f"Поиск по {search_type} '{author}': книги не найдены")
         else:
-            print(f"ПОИСК: Поиск книг по автору '{author}'")
+            print(f"ПОИСК: Поиск книг по {search_type} '{author}'")
             print(f"   Найдено книг: {len(result)}")
             print("   Найденные книги:")
 
             for book in result:
                 print(f"   • {book}")
-            logger.info(f"Поиск по автору '{author}': найдено {len(result)} книг")
+            logger.info(f"Поиск по {search_type} '{author}': найдено {len(result)} книг")
     elif search_type == "genre":
         genre = random.choice(GENRES)
         result = library.find_by_genre(genre)

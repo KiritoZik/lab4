@@ -1,3 +1,5 @@
+from datetime import datetime
+
 class Book:
     """
     Класс книги.
@@ -50,7 +52,6 @@ class Book:
         """
         if not isinstance(year, int):
             raise TypeError("year должен быть целым числом")
-        from datetime import datetime
         current_year = datetime.now().year
         if year < 0 or year > current_year + 1:
             raise ValueError(f"year должен быть в диапазоне от 0 до {current_year + 1}")
